@@ -8,7 +8,7 @@ use Override;
 use ReflectionAttribute;
 use ReturnTypeWillChange;
 
-use function array_map;
+use function class_exists;
 use function get_class_methods;
 
 /**
@@ -18,18 +18,22 @@ use function get_class_methods;
 final class ReflectionClass extends \ReflectionClass
 {
     /**
-     * Get all attributes as instantiated objects
+     * Get all attributes as instantiated objects; an attribute whose class does not exist is skipped
      *
      * @return list<object>
      */
     public function getAnnotations(): array
     {
-        $attributes = $this->getAttributes();
+        $annotations = [];
+        foreach ($this->getAttributes() as $attribute) {
+            if (! class_exists($attribute->getName())) {
+                continue;
+            }
 
-        return array_map(
-            static fn ($attribute) => $attribute->newInstance(),
-            $attributes
-        );
+            $annotations[] = $attribute->newInstance();
+        }
+
+        return $annotations;
     }
 
     /**

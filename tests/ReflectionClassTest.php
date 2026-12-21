@@ -72,4 +72,11 @@ class ReflectionClassTest extends TestCase
         $annotation = $class->getAnnotation(FakeParentAttribute::class);
         $this->assertInstanceOf(FakeChildAttribute::class, $annotation);
     }
+
+    public function testGetAnnotationsSkipsAttributeOfMissingClass(): void
+    {
+        $annotations = (new ReflectionClass(FakeClassWithMissingAttribute::class))->getAnnotations();
+        $this->assertCount(1, $annotations);
+        $this->assertInstanceOf(FakeChildAttribute::class, $annotations[0]);
+    }
 }
