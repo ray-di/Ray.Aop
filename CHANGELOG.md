@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
-- `ReflectionClass::getAnnotations()` and `ReflectionMethod::getAnnotations()` skip an attribute whose class does not exist, as PHP does until the attribute is instantiated. An attribute from a package that is not installed (a `require-dev` one in production) no longer breaks the code that reads the others.
+- `getAnnotations()` skips attributes whose class does not exist, such as those of a `require-dev` package in production.
 
 ## 2.21.0 - 2026-11-22
 
