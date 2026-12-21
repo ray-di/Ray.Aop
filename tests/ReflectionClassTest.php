@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Ray\Aop;
 
+use Error;
 use PHPUnit\Framework\TestCase;
 
 use function count;
@@ -78,5 +79,19 @@ class ReflectionClassTest extends TestCase
         $annotations = (new ReflectionClass(FakeClassWithMissingAttribute::class))->getAnnotations();
         $this->assertCount(1, $annotations);
         $this->assertInstanceOf(FakeChildAttribute::class, $annotations[0]);
+    }
+
+    public function testGetAnnotationsFailsOnInterfaceNamedAttribute(): void
+    {
+        $this->expectException(Error::class);
+        $this->expectExceptionMessage('non-attribute class');
+        (new ReflectionClass(FakeInterfaceNamedAttribute::class))->getAnnotations();
+    }
+
+    public function testGetAnnotationsFailsOnTraitNamedAttribute(): void
+    {
+        $this->expectException(Error::class);
+        $this->expectExceptionMessage('non-attribute class');
+        (new ReflectionClass(FakeTraitNamedAttribute::class))->getAnnotations();
     }
 }
