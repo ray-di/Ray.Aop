@@ -8,6 +8,8 @@ use Override;
 use ReflectionAttribute;
 
 use function class_exists;
+use function interface_exists;
+use function trait_exists;
 
 final class ReflectionMethod extends \ReflectionMethod
 {
@@ -33,7 +35,8 @@ final class ReflectionMethod extends \ReflectionMethod
     {
         $annotations = [];
         foreach ($this->getAttributes() as $attribute) {
-            if (! class_exists($attribute->getName())) {
+            $name = $attribute->getName();
+            if (! class_exists($name) && ! interface_exists($name, false) && ! trait_exists($name, false)) {
                 continue;
             }
 

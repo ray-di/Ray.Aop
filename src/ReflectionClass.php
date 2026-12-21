@@ -10,6 +10,8 @@ use ReturnTypeWillChange;
 
 use function class_exists;
 use function get_class_methods;
+use function interface_exists;
+use function trait_exists;
 
 /**
  * @template T of object
@@ -26,7 +28,8 @@ final class ReflectionClass extends \ReflectionClass
     {
         $annotations = [];
         foreach ($this->getAttributes() as $attribute) {
-            if (! class_exists($attribute->getName())) {
+            $name = $attribute->getName();
+            if (! class_exists($name) && ! interface_exists($name, false) && ! trait_exists($name, false)) {
                 continue;
             }
 
