@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `getAnnotations()` skips attributes whose class does not exist, such as those of a `require-dev` package in production.
+
 ## 2.21.0 - 2026-11-22
 
 ### Security
